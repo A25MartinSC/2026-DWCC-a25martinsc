@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="utf-8">
+
+  <title>Our superheroes</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Faster+One" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+
+  </header>
+
+  <section>
+
+  </section>
+
+  <script>
+    "use strict"
+
+
+    fetch(
+      'superheroes.json'
+    )
+      .then((response) => response.json())
+      .then((data) => {
+
+
+        const header = document.querySelector('header')
+        const h1 = document.createElement('h1')
+        h1.textContent = data.squadName;
+        header.append(h1);
+
+        const p = document.createElement('p')
+        p.textContent = 'Hometown: ' + data.homeTown + ' // ' + data.formed;
+        header.append(p);
+
+        const section = document.querySelector('section')
+
+        for (const miembro of data.members) {
+          const article = document.createElement('article')
+          section.append(article);
+
+          //Nombre
+          const h2 = document.createElement('h2');
+          h2.textContent = miembro.name;
+          article.append(h2);
+
+          //Indentidad
+          const p = document.createElement('p');
+          p.textContent = 'Secret Identity: ' + miembro.secretIdentity;
+          article.append(p);
+
+          //Edad
+          const pEdad = document.createElement('pEdad');
+          pEdad.textContent = 'Age: ' + miembro.age;
+          article.append(pEdad);
+
+          //Superpoderes
+          const p2 = document.createElement('p');
+          p2.textContent = 'Superpowers:'
+          article.append(p2);
+
+          const ul = document.createElement('ul')
+          article.append(ul);
+
+          for (const poderes of miembro.powers) {
+            const li = document.createElement('li');
+            li.textContent = poderes;
+            ul.append(li);
+          }
+        }
+
+
+
+      });
+  </script>
+</body>
+
+</html>
