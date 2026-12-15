@@ -31,8 +31,6 @@ pokemonRequest.then((response) => {
                     traduccionEs = name;
                 }
             }
-
-            li.innerHTML = `${nhabilidad} (${traduccionEs}) - <a href="${url}" target="_blank">API</a>`;
         });
     }
 });
